@@ -28,7 +28,7 @@ req_sites = [
     "merged-tiktok", "merged-twitter", "merged-telegram", "merged-googlefcm",
     "merged-youtube", "merged-google", "merged-instagram", "merged-netflix",
     "merged-spotify", "merged-steam", "merged-apple", "merged-microsoft",
-    "merged-facebook", "merged-pikpak", "merged-asianmedia", "merged-media-other",
+    "merged-facebook", "merged-meta", "merged-pikpak", "merged-asianmedia", "merged-media-other",
     "merged-dev-other", "merged-social-other", "merged-games-other",
     "merged-tech-other", "merged-cn", "merged-overseas", "private", "cn",
 ]
@@ -40,7 +40,7 @@ req_ips = [
     "CN", "cn-v4", "cn-v6", "merged-lan-ip", "merged-webrtc-ip", "merged-ads-ip",
     "merged-telegram-ip", "merged-twitter-ip", "merged-openai-ip", "merged-ai-ip",
     "merged-youtube-ip", "merged-googlefcm-ip", "merged-google-ip", "merged-netflix-ip",
-    "merged-spotify-ip", "merged-facebook-ip", "merged-apple-ip", "merged-ehentai-ip",
+    "merged-spotify-ip", "merged-facebook-ip", "merged-meta-ip", "merged-apple-ip", "merged-ehentai-ip",
     "merged-asianmedia-ip", "merged-bilibili-ip", "merged-overseas-ip",
 ]
 for code in req_ips:

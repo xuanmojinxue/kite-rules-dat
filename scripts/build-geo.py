@@ -785,6 +785,26 @@ def main() -> None:
         excl_trie=cn_mirror_trie,
     )
     ov_fb = build_domain_bucket("merged-facebook", ["facebook"], ["Facebook"])
+    ov_meta = build_domain_bucket(
+        "merged-meta",
+        ["meta", "meta-ai", "facebook", "instagram", "threads", "messenger", "whatsapp", "oculus"],
+        ["Facebook", "Instagram", "Threads", "Whatsapp"],
+        extra_domains=[
+            (T_DOMAIN, "meta.ai"),
+            (T_DOMAIN, "meta.com"),
+            (T_DOMAIN, "meta.org"),
+            (T_DOMAIN, "fbsbx.com"),
+            (T_DOMAIN, "fbcdn.net"),
+            (T_DOMAIN, "cdninstagram.com"),
+            (T_DOMAIN, "threads.com"),
+            (T_DOMAIN, "threads.net"),
+            (T_DOMAIN, "messenger.com"),
+            (T_DOMAIN, "whatsapp.com"),
+            (T_DOMAIN, "whatsapp.net"),
+            (T_DOMAIN, "wa.me"),
+            (T_DOMAIN, "m.me"),
+        ],
+    )
     ov_pikpak = build_domain_bucket(
         "merged-pikpak",
         ["pikpak"],
@@ -921,6 +941,7 @@ def main() -> None:
         + ov_netflix
         + ov_spotify
         + ov_fb
+        + ov_meta
         + ov_pikpak
         + [
             (T_DOMAIN, "sehuatang.org"),
@@ -968,6 +989,7 @@ def main() -> None:
         + ov_apple
         + ov_ms
         + ov_fb
+        + ov_meta
         + ov_pikpak
         + ov_asian
         + ov_media_other
@@ -1020,6 +1042,13 @@ def main() -> None:
     nf_v4, nf_v6 = build_ip_bucket("merged-netflix-ip", load_mcx_ip(mcx_ips, "NETFLIX") + bm7_bucket_ips.get("merged-netflix", []))
     sp_v4, sp_v6 = build_ip_bucket("merged-spotify-ip", bm7_bucket_ips.get("merged-spotify", []))
     fb_v4, fb_v6 = build_ip_bucket("merged-facebook-ip", load_mcx_ip(mcx_ips, "FACEBOOK") + bm7_bucket_ips.get("merged-facebook", []))
+    meta_v4, meta_v6 = build_ip_bucket(
+        "merged-meta-ip",
+        load_mcx_ip(mcx_ips, "FACEBOOK")
+        + bm7_bucket_ips.get("merged-meta", [])
+        + bm7_bucket_ips.get("merged-facebook", [])
+        + bm7_bucket_ips.get("merged-instagram", []),
+    )
     build_ip_bucket("merged-apple-ip", load_mcx_ip(mcx_ips, "APPLE") + bm7_bucket_ips.get("merged-apple", []))
     build_ip_bucket("merged-ehentai-ip", bm7_bucket_ips.get("merged-ehentai", []))
     build_ip_bucket("merged-asianmedia-ip", bm7_bucket_ips.get("merged-asianmedia", []))
@@ -1074,8 +1103,8 @@ def main() -> None:
         + bm7_bucket_ips.get("merged-cn-mirror", [])
     )
 
-    protect_ov_v4 = list(ipaddress.collapse_addresses(tg_v4 + tw_v4 + oai_v4 + ai_v4 + yt_v4 + fcm_v4 + gg_v4 + nf_v4 + sp_v4 + fb_v4))
-    protect_ov_v6 = list(ipaddress.collapse_addresses(tg_v6 + tw_v6 + oai_v6 + ai_v6 + yt_v6 + fcm_v6 + gg_v6 + nf_v6 + sp_v6 + fb_v6))
+    protect_ov_v4 = list(ipaddress.collapse_addresses(tg_v4 + tw_v4 + oai_v4 + ai_v4 + yt_v4 + fcm_v4 + gg_v4 + nf_v4 + sp_v4 + fb_v4 + meta_v4))
+    protect_ov_v6 = list(ipaddress.collapse_addresses(tg_v6 + tw_v6 + oai_v6 + ai_v6 + yt_v6 + fcm_v6 + gg_v6 + nf_v6 + sp_v6 + fb_v6 + meta_v6))
 
     cn_v4, cn_v6 = build_ip_bucket("CN", cn_raw_cidrs, public_only=True, excl_v4=protect_ov_v4, excl_v6=protect_ov_v6)
     merged_ips["cn-v4"] = [(n.network_address.packed, n.prefixlen) for n in cn_v4]
